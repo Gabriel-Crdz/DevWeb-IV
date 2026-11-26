@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Gabriel Santos Cardozo",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -38.4, "left": -33.56, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -123.3, "left": -272.9, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic2", "top": -113.7, "left": 139.9, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5V", "ultrasonic1:VCC", "red", [ "h0" ] ],
+    [ "esp:5V", "ultrasonic2:VCC", "red", [ "h0" ] ],
+    [ "ultrasonic2:TRIG", "esp:19", "green", [ "v0" ] ],
+    [ "ultrasonic1:TRIG", "esp:5", "green", [ "v105.6", "h258.8" ] ],
+    [ "ultrasonic1:ECHO", "esp:18", "blue", [ "v0" ] ],
+    [ "ultrasonic2:ECHO", "esp:21", "blue", [ "v0" ] ],
+    [ "esp:GND.1", "ultrasonic1:GND", "black", [ "h0" ] ],
+    [ "esp:GND.1", "ultrasonic2:GND", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}

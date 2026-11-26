@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Monitoramento de Velocidade</title>
+</head>
+
+<body>
+    <h1>Sistema de Monitoramento de Velocidade</h1>
+    <section>
+        <h2>Última medição</h2>
+        <p>Tempo: <span id="temp">--</span> s</p>
+        <p>Distância: <span id="dist">--</span> m</p>
+        <p>Velocidade: <span id="vel_ms">--</span> m/s</p>
+        <h3>Status: <span id="status">--</span></h3>
+        
+        <p id="mensagem"></p>
+        <p id="alerta_variacao"></p>
+    </section>
+    <hr>
+
+    <section>
+        <h2>Relatório de análise dos dados</h2>
+        <p>Total de medições:<span id="total">--</span></p>
+        <p>Velocidade média:<span id="media">--</span> m/s</p>
+        <p>Velocidade máxima:<span id="maxima">--</span> m/s</p>
+        <p>Velocidade mínima:<span id="minima">--</span> m/s</p>
+        <p>Tempo médio:<span id="tempo_medio">--</span> s</p>
+        <p>Desvio padrão:<span id="desvio_padrao">--</span> m/s</p>
+        <p>Medições acima do limite:<span id="acima_limite">--</span></p>
+        <p>Percentual acima do limite:<span id="percentual">--</span></p>
+    </section>
+    <hr>
+
+    <section>
+        <h2>Histórico de medições</h2>
+        <ul id="historico"></ul>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
