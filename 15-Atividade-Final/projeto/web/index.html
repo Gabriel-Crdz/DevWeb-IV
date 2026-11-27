@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -6,33 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Monitoramento de Velocidade</title>
+    <title>Monitoramento de Luminosidade</title>
 </head>
 
 <body>
-    <h1>Sistema de Monitoramento de Velocidade</h1>
+    <h1>Sistema de Monitoramento de Luminosidade (LDR)</h1>
     <section>
         <h2>Última medição</h2>
-        <p>Tempo: <span id="temp">--</span> s</p>
-        <p>Distância: <span id="dist">--</span> m</p>
-        <p>Velocidade: <span id="vel_ms">--</span> m/s</p>
-        <h3>Status: <span id="status">--</span></h3>
-        
+        <p>Luminosidade: <span id="lux">--</span> lux</p>
+        <p>Intensidade de luz: <span id="pct">--</span> %</p>
+        <p>Iluminação (LED): <span id="led">--</span></p>
+        <h3>Condição: <span id="status">--</span></h3>
+
         <p id="mensagem"></p>
         <p id="alerta_variacao"></p>
     </section>
     <hr>
 
     <section>
-        <h2>Relatório de análise dos dados</h2>
+        <h2>Relatório</h2>
         <p>Total de medições:<span id="total">--</span></p>
-        <p>Velocidade média:<span id="media">--</span> m/s</p>
-        <p>Velocidade máxima:<span id="maxima">--</span> m/s</p>
-        <p>Velocidade mínima:<span id="minima">--</span> m/s</p>
-        <p>Tempo médio:<span id="tempo_medio">--</span> s</p>
-        <p>Desvio padrão:<span id="desvio_padrao">--</span> m/s</p>
-        <p>Medições acima do limite:<span id="acima_limite">--</span></p>
-        <p>Percentual acima do limite:<span id="percentual">--</span></p>
+        <p>Luminosidade média:<span id="media">--</span> lux</p>
+        <p>Luminosidade máxima:<span id="maxima">--</span> lux</p>
+        <p>Luminosidade mínima:<span id="minima">--</span> lux</p>
+        <p>Intensidade média:<span id="pct_media">--</span> %</p>
+        <p>Desvio padrão:<span id="desvio_padrao">--</span> lux</p>
+        <p>Medições com LED aceso:<span id="led_ligado">--</span></p>
+        <p>Percentual com LED aceso:<span id="percentual">--</span></p>
+        <p>Condição Escuro:<span id="n_escuro">--</span></p>
+        <p>Condição Penumbra:<span id="n_penumbra">--</span></p>
+        <p>Condição Claro:<span id="n_claro">--</span></p>
+        <p>Condição Muito claro:<span id="n_muito_claro">--</span></p>
     </section>
     <hr>
 

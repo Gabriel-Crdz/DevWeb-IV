@@ -1,15 +1,17 @@
 <?php
-$temp = $_GET['tempo'] ?? null;
-$dist = $_GET['distancia'] ?? null;
-$vel_ms = $_GET['velocidade'] ?? null;
+$lux = $_GET['lux'] ?? null;
+$pct = $_GET['pct'] ?? null;
+$cond = $_GET['cond'] ?? null;
+$led = $_GET['led'] ?? null;
 
-if ($temp && $dist && $vel_ms) {
-    $url = "https://medidor-velocidade-bf318-default-rtdb.firebaseio.com/leituras.json?auth=9tdBNIyLIdt5Fbdakphn3Q5AmzCq8OHA79MLMtZn";
+if ($lux !== null && $pct !== null && $cond !== null && $led !== null) {
+    $url = "https://atividade-final-639cf-default-rtdb.firebaseio.com/dados.json?auth=DBEEhP1frpQeD5AlsMosADhPEKZv5v1AUyzmV9tg";
 
     $dados = json_encode([
-        "tempo" => (float)$temp,
-        "distancia" => (float) $dist,
-        "velocidade_ms" => (float) $vel_ms
+        "lux" => (float)$lux,
+        "pct" => (int) $pct,
+        "cond" => $cond,
+        "led" => (int)$led
     ]);
 
     $opcoes = [
@@ -17,7 +19,7 @@ if ($temp && $dist && $vel_ms) {
             'method'  => 'POST',
             'header'  => "Content-Type: application/json\r\n",
             'content' => $dados
-        ]
+        ]   
     ];
 
     $resposta = file_get_contents($url, false, stream_context_create($opcoes));

@@ -2,14 +2,14 @@
     --cor-primaria: #156121;
     --cor-secundaria: #4f5ab4;
     --cor-fundo: #ffffff;
-    --cor-card: #ffca94;
+    --cor-card: #ffc99441;
     --cor-texto: #777080;
     --cor-borda: #e2e8f0;
 
     --cor-normal: #16a34a;
     --cor-atencao: #d97706;
     --cor-critico: #dc2626;
-    --cor-baixa: #2563eb;
+
 
     --sombra: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
@@ -77,7 +77,7 @@ section:nth-of-type(1) > p:not([id]) {
     font-size: 15px;
 }
 
-#temp,#dist,#vel_ms {
+#lux,#pct,#led {
     display: block;
     color: var(--cor-secundaria);
     font-size: 32px;

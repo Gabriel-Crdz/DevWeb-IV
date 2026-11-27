@@ -1,161 +1,78 @@
-
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-// Pinos dos sensores
-#define TRIG1 5
-#define ECHO1 18
+#define LDR_PIN 34
+#define LED_PIN 26
 
-#define TRIG2 19
-#define ECHO2 21
-
-// Configuracoes do Wi-Fi
 const char* ssid = "Wokwi-GUEST";
 const char* password = "";
-
-// URL do servidor PHP
 const char* serverUrl = "http://crdz.alwaysdata.net/salvar.php";
 
-// Variaveis de tempo
-unsigned long tempoInicial = 0;
-unsigned long tempoFinal = 0;
+// Constantes do LDR
+const float GAMMA = 0.7;
+const float RL10 = 50;
+const float LIMITE_LED = 50.0;  // abaixo disso (lux) o LED acende
 
-// Funcao para medir a distancia em centimetros
-float medirDistancia(int trig, int echo) {
-
-  digitalWrite(trig, LOW);
-  delayMicroseconds(2);
-
-  digitalWrite(trig, HIGH);
-  delayMicroseconds(10);
-
-  digitalWrite(trig, LOW);
-
-  unsigned long duracao = pulseIn(echo, HIGH, 25000);
-
-  if (duracao == 0) {
-    return -1;
+float lerLux() { // média de 10 leituras para estabilizar
+  long soma = 0;
+  for (int i = 0; i < 10; i++) {
+    soma += analogRead(LDR_PIN);
+    delay(10);
   }
+  float analogValue = soma / 10.0;
+  float voltage = analogValue / 4095.0 * 3.3;
+  float resistance = 2000 * voltage / (1 - voltage / 3.3);
+  float lux = pow(RL10 * 1e3 * pow(10, GAMMA) / resistance, (1 / GAMMA));
+  return lux;
+}
 
-  return duracao * 0.0343 / 2.0;
+char* classificar(float lux) {
+  if (lux < 10) return "Escuro";
+  if (lux < 200) return "Penumbra";
+  if (lux < 1000) return "Claro";
+  return "Muito_claro";
 }
 
 void setup() {
   Serial.begin(115200);
-
-  pinMode(TRIG1, OUTPUT);
-  pinMode(ECHO1, INPUT);
-
-  pinMode(TRIG2, OUTPUT);
-  pinMode(ECHO2, INPUT);
+  pinMode(LED_PIN, OUTPUT);
 
   Serial.print("Conectando ao Wi-Fi");
-
-  WiFi.begin(ssid, password, 6);
-
+  WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-
   Serial.println("\nConectado ao Wi-Fi!");
-  Serial.println("Medidor de velocidade iniciado!");
 }
 
 void loop() {
+  delay(5000);
 
-  // Primeira leitura dos sensores
-  float distanciaInicial1 = medirDistancia(TRIG1, ECHO1);
-  delay(60);
+  float lux = lerLux();
+  int pct = constrain(map((long)lux, 0, 1000, 0, 100), 0, 100);
+  char* cond = classificar(lux);
+  int led = (lux < LIMITE_LED) ? 1 : 0;
+  digitalWrite(LED_PIN, led);
 
-  float distanciaInicial2 = medirDistancia(TRIG2, ECHO2);
+  Serial.printf("Lux: %.1f | %d%% | %s | LED: %d\n", lux, pct, cond, led);
 
-  tempoInicial = millis();
-
-  // Intervalo entre as medicoes
-  delay(1000);
-
-  // Segunda leitura dos sensores
-  float distanciaFinal1 = medirDistancia(TRIG1, ECHO1);
-  delay(60);
-
-  float distanciaFinal2 = medirDistancia(TRIG2, ECHO2);
-
-  tempoFinal = millis();
-
-  // Verifica se os sensores retornaram leituras validas
-  if (distanciaInicial1 < 0 || distanciaInicial2 < 0 || distanciaFinal1 < 0 || distanciaFinal2 < 0) {
-
-    Serial.println("Erro na leitura dos sensores!");
-    delay(1000);
-    return;
-  }
-
-  // Calcula o tempo em segundos
-  float tempo = (tempoFinal - tempoInicial) / 1000.0;
-
-  // Calcula a variacao das distancias em metros
-  float variacao1 = abs(distanciaFinal1 - distanciaInicial1) / 100.0;
-
-  float variacao2 = abs(distanciaFinal2 - distanciaInicial2) / 100.0;
-
-  // Media das variacoes
-  float distancia = (variacao1 + variacao2) / 2.0;
-
-  // Calcula a velocidade em metros por segundo
-  float velocidadeMS = distancia / tempo;
-
-  Serial.println("--------------------------");
-
-  Serial.print("Sensor 1: ");
-  Serial.print(distanciaInicial1);
-  Serial.print(" cm -> ");
-  Serial.print(distanciaFinal1);
-  Serial.println(" cm");
-
-  Serial.print("Sensor 2: ");
-  Serial.print(distanciaInicial2);
-  Serial.print(" cm -> ");
-  Serial.print(distanciaFinal2);
-  Serial.println(" cm");
-
-  Serial.print("Distancia: ");
-  Serial.print(distancia, 3);
-  Serial.println(" m");
-
-  Serial.print("Tempo: ");
-  Serial.print(tempo, 3);
-  Serial.println(" s");
-
-  Serial.print("Velocidade: ");
-  Serial.print(velocidadeMS, 3);
-  Serial.println(" m/s");
-
-  Serial.println("--------------------------");
-
-  // Envia os dados ao PHP
   if (WiFi.status() == WL_CONNECTED) {
     HTTPClient http;
-    String urlCompleta = String(serverUrl) + "?distancia=" + String(distancia, 3)+ "&tempo=" + String(tempo, 3) + "&velocidade=" + String(velocidadeMS, 3);
-
+    String urlCompleta = String(serverUrl) + "?lux=" + String(lux, 1) +"&pct=" + String(pct) + "&cond=" + cond +"&led=" + String(led);
     Serial.print("Enviando para: ");
     Serial.println(urlCompleta);
+
     http.begin(urlCompleta);
     int httpResponseCode = http.GET();
     if (httpResponseCode > 0) {
-      String payload = http.getString();
       Serial.print("Resposta do PHP: ");
-      Serial.println(payload);
+      Serial.println(http.getString());
     } 
     else {
       Serial.print("Erro HTTP: ");
       Serial.println(httpResponseCode);
     }
     http.end();
-  } else {
-
-    Serial.println("Wi-Fi desconectado!");
   }
-
-  delay(5000);
 }
