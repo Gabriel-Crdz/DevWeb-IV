@@ -13,8 +13,7 @@ const CONDICOES = {
         status: "Claro",
         mensagem: "Ambiente bem iluminado.",
         cor: "green"
-    },
-    "Muito claro": {
+    },"Muito claro": {
         status: "Muito claro",
         mensagem: "Luminosidade muito alta.",
         cor: "red"
@@ -43,7 +42,7 @@ function verificarVariacao(luxAtual, luxAnterior) {
     /* Variação brusca: pelo menos 50% e 20 lux de diferença */
     if (Math.abs(variacao) >= 50 && Math.abs(diferenca) >= 20) {
         const sinal = variacao > 0 ? "+" : "";
-        alerta.innerText = `Variação brusca de luminosidade: ${luxAnterior.toFixed(1)} → ${luxAtual.toFixed(1)} lux (${sinal}${variacao.toFixed(0)}%)`;
+        alerta.innerText = `Variação brusca de luminosidade: ${luxAnterior.toFixed(1)} -> ${luxAtual.toFixed(1)} lux (${sinal}${variacao.toFixed(0)}%)`;
     }
 }
 

@@ -30,7 +30,7 @@ char* classificar(float lux) {
   if (lux < 10) return "Escuro";
   if (lux < 200) return "Penumbra";
   if (lux < 1000) return "Claro";
-  return "Muito_claro";
+  return "Muito claro";
 }
 
 void setup() {
