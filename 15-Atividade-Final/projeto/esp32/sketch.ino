@@ -19,10 +19,10 @@ float lerLux() { // média de 10 leituras para estabilizar
     soma += analogRead(LDR_PIN);
     delay(10);
   }
-  float analogValue = soma / 10.0;
-  float voltage = analogValue / 4095.0 * 3.3;
-  float resistance = 2000 * voltage / (1 - voltage / 3.3);
-  float lux = pow(RL10 * 1e3 * pow(10, GAMMA) / resistance, (1 / GAMMA));
+  float valorAnalog = soma / 10.0;
+  float voltagem = valorAnalog / 4095.0 * 3.3;
+  float resistencia = 2000 * voltagem / (1 - voltagem / 3.3);
+  float lux = pow(RL10 * 1e3 * pow(10, GAMMA) / resistencia, (1 / GAMMA));
   return lux;
 }
 
